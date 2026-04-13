@@ -1,0 +1,26 @@
+# Java
+*.class
+*.log
+
+# IDE
+.idea/
+*.iml
+
+# Node (if present)
+node_modules/
+
+# OS
+.DS_Store
+
+*.pyc
+__pycache__/
+
+# Models / large files
+*.pkl
+
+# # Data files (optional - if large)
+# *.csv
+
+# IDE
+.idea/
+*.iml
