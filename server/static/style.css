@@ -1,0 +1,313 @@
+/* ============================================================
+   FL + Hadoop Dashboard  —  Dark Theme
+   ============================================================ */
+
+:root {
+  --bg:          #0d1117;
+  --surface:     #161b22;
+  --surface2:    #21262d;
+  --border:      #30363d;
+  --text:        #e6edf3;
+  --muted:       #7d8590;
+  --blue:        #1f6feb;
+  --green:       #3fb950;
+  --yellow:      #d29922;
+  --red:         #f85149;
+  --cyan:        #39c5cf;
+  --purple:      #a371f7;
+}
+
+/* ── Base ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* ── Navbar ───────────────────────────────────────────────── */
+.navbar {
+  background: linear-gradient(135deg, #161b22 0%, #0d1117 100%);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.logo-icon {
+  width: 44px; height: 44px;
+  background: rgba(31, 111, 235, .18);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--blue); font-size: 22px;
+  flex-shrink: 0;
+}
+
+.navbar-title {
+  font-weight: 700; font-size: 1rem;
+  color: var(--text);
+}
+
+.navbar-sub {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.status-badge.connected    { background: rgba(63,185,80,.2);   color: var(--green);  }
+.status-badge.disconnected { background: rgba(248,81,73,.2);   color: var(--red);    }
+.status-badge.connecting   { background: rgba(210,153,34,.2);  color: var(--yellow); }
+
+/* ── Panels ───────────────────────────────────────────────── */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.panel-title {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+/* ── Stat cards ───────────────────────────────────────────── */
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex; align-items: center; gap: 14px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.stat-card:hover {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px rgba(31,111,235,.2);
+}
+
+.stat-icon {
+  width: 52px; height: 52px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.icon-blue   { background: rgba(31,111,235,.15); color: var(--blue);   }
+.icon-green  { background: rgba(63,185,80,.15);  color: var(--green);  }
+.icon-yellow { background: rgba(210,153,34,.15); color: var(--yellow); }
+.icon-cyan   { background: rgba(57,197,207,.15); color: var(--cyan);   }
+
+.stat-val {
+  font-size: 2rem; font-weight: 700; line-height: 1;
+}
+.stat-lbl {
+  font-size: 0.76rem; color: var(--muted); margin-top: 3px;
+}
+
+/* ── Topology ─────────────────────────────────────────────── */
+.topology-box {
+  background: var(--surface2);
+  border-radius: 8px;
+  padding: 6px;
+}
+
+/* SVG elements */
+.node-server {
+  fill: var(--blue);
+  filter: drop-shadow(0 0 10px rgba(31,111,235,.65));
+}
+
+.node-client         { stroke-width: 2.5; transition: fill .35s, filter .35s; }
+.node-client.idle    { fill: var(--surface2); stroke: var(--muted); filter: none; }
+.node-client.training {
+  fill: var(--yellow);
+  stroke: none;
+  filter: drop-shadow(0 0 7px rgba(210,153,34,.8));
+}
+.node-client.sending {
+  fill: var(--blue);
+  stroke: none;
+  filter: drop-shadow(0 0 7px rgba(31,111,235,.8));
+}
+.node-client.done {
+  fill: var(--green);
+  stroke: none;
+  filter: drop-shadow(0 0 5px rgba(63,185,80,.6));
+}
+
+.edge {
+  stroke: var(--border);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+.edge.active {
+  stroke: var(--blue);
+  animation: dashFlow 1s linear infinite;
+}
+@keyframes dashFlow {
+  to { stroke-dashoffset: -20; }
+}
+
+.nlabel {
+  fill: #fff;
+  font-size: 8px; font-weight: 700;
+  font-family: 'Segoe UI', sans-serif;
+  text-anchor: middle;
+  pointer-events: none;
+}
+.nsub {
+  fill: var(--muted);
+  font-size: 7px;
+  font-family: 'Segoe UI', sans-serif;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.particle {
+  fill: var(--cyan);
+  filter: drop-shadow(0 0 4px var(--cyan));
+}
+
+/* node list below topology */
+.node-list { font-size: 0.75rem; }
+.node-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+}
+.node-row:last-child { border-bottom: none; }
+
+/* ── Progress cards ───────────────────────────────────────── */
+.prog-card {
+  background: var(--surface2);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-left: 3px solid var(--border);
+  transition: border-color .25s;
+}
+.prog-card.training { border-left-color: var(--yellow); }
+.prog-card.sending  { border-left-color: var(--blue);   }
+.prog-card.done     { border-left-color: var(--green);  }
+.prog-card.idle     { border-left-color: var(--muted);  }
+
+.prog-bar-wrap {
+  height: 6px;
+  background: var(--bg);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.prog-bar {
+  height: 100%;
+  border-radius: 3px;
+  transition: width .4s ease;
+}
+
+.empty-state {
+  color: var(--muted); text-align: center;
+  padding: 32px 0;
+}
+
+/* ── HDFS table ───────────────────────────────────────────── */
+.badge-tag {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-size: 0.72rem;
+}
+
+.table-scroll { overflow-y: auto; max-height: 220px; }
+
+.dtable { border-collapse: collapse; font-size: 0.75rem; }
+.dtable th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0;
+  background: var(--surface);
+}
+.dtable td {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--surface2);
+  color: var(--text);
+}
+.dtable tr:last-child td { border-bottom: none; }
+.dtable tr:hover td { background: var(--surface2); }
+
+/* ── MapReduce tracker ────────────────────────────────────── */
+.mr-phase-row {
+  display: flex; align-items: center; gap: 8px;
+}
+.mr-label {
+  width: 72px; font-size: 0.78rem; flex-shrink: 0;
+}
+.mr-bar-wrap {
+  flex: 1; height: 10px;
+  background: var(--bg);
+  border-radius: 5px; overflow: hidden;
+}
+.mr-bar {
+  height: 100%; border-radius: 5px;
+  transition: width .5s ease;
+  opacity: .85;
+}
+.mr-pct { width: 32px; text-align: right; font-size: 0.72rem; color: var(--muted); }
+
+.mr-job-list { max-height: 110px; overflow-y: auto; }
+.mr-job {
+  background: var(--surface2);
+  border-radius: 6px;
+  padding: 5px 10px;
+  margin-bottom: 4px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 0.74rem;
+}
+
+/* ── Accuracy badge colours ───────────────────────────────── */
+.acc-good { color: var(--green); font-weight: 700; }
+.acc-ok   { color: var(--yellow); font-weight: 700; }
+.acc-bad  { color: var(--red);  font-weight: 700; }
+
+/* ── Event log ────────────────────────────────────────────── */
+.event-log {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 10px;
+  height: 160px;
+  overflow-y: auto;
+  font-family: 'Courier New', monospace;
+  font-size: 0.72rem;
+}
+.log { padding: 2px 0; color: var(--muted); }
+.log.info    { color: var(--cyan);   }
+.log.success { color: var(--green);  }
+.log.warn    { color: var(--yellow); }
+.log.error   { color: var(--red);    }
+
+/* ── Scrollbars ───────────────────────────────────────────── */
+::-webkit-scrollbar          { width: 5px; height: 5px; }
+::-webkit-scrollbar-track    { background: var(--bg); }
+::-webkit-scrollbar-thumb    { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
